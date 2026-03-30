@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehek Dalpat | AI Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        body {
+            margin: 0;
+            background-color: #020617;
+            color: #e2e8f0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .neon-text {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px #0ea5e9, 0 0 20px #0ea5e9;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .glitch-wrapper {
+            position: relative;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="flex justify-between items-center p-8 uppercase tracking-widest text-xs border-b border-cyan-900/30">
+        <div class="font-bold text-cyan-400">MD // SYSTEM_OS</div>
+        <div class="space-x-8 hidden md:flex">
+            <a href="#" class="hover:text-cyan-400 transition">About</a>
+            <a href="#" class="hover:text-cyan-400 transition">Neural Networks</a>
+            <a href="#" class="hover:text-cyan-400 transition">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-20 relative">
+        <div class="text-center mb-32">
+            <p class="text-cyan-500 tracking-[0.5em] mb-4 text-sm animate-pulse">INITIATING CORE INTERFACE</p>
+            <h1 class="neon-text text-5xl md:text-8xl font-bold mb-6 tracking-tighter">
+                MEHEK DALPAT
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-cyan-100/60 max-w-2xl mx-auto italic">
+                Architecting the future through Neural Evolution & Machine Intelligence.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-tr-3xl rounded-bl-3xl relative overflow-hidden">
+                <div class="scanning-line absolute w-full left-0 opacity-20"></div>
+                <h3 class="text-cyan-400 font-bold mb-4 tracking-widest uppercase">01. Deep Learning</h3>
+                <p class="text-sm leading-relaxed text-slate-400">
+                    Designing multi-layered Transformers and CNN architectures. Focused on hyper-parameter optimization and neural weight distribution.
+                </p>
+            </div>
+
+            <div class="glass-card p-8 rounded-tr-3xl rounded-bl-3xl relative overflow-hidden">
+                <div class="scanning-line absolute w-full left-0 opacity-20" style="animation-delay: 1s;"></div>
+                <h3 class="text-cyan-400 font-bold mb-4 tracking-widest uppercase">02. Computer Vision</h3>
+                <p class="text-sm leading-relaxed text-slate-400">
+                    Real-time object detection and spatial awareness systems. Implementing advanced GANs for synthetic data generation and image synthesis.
+                </p>
+            </div>
+
+            <div class="glass-card p-8 rounded-tr-3xl rounded-bl-3xl relative overflow-hidden">
+                <div class="scanning-line absolute w-full left-0 opacity-20" style="animation-delay: 2s;"></div>
+                <h3 class="text-cyan-400 font-bold mb-4 tracking-widest uppercase">03. Generative AI</h3>
+                <p class="text-sm leading-relaxed text-slate-400">
+                    Pushing the boundaries of LLMs and NLP. Researching autonomous agentic workflows and prompt-engineered reasoning chains.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-32 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-cyan-900/50 pt-8 opacity-50 text-[10px] uppercase tracking-widest">
+            <div>Status: <span class="text-cyan-400">Optimal</span></div>
+            <div>Neural Load: <span class="text-cyan-400">32.4%</span></div>
+            <div>Location: <span class="text-cyan-400">Node_Global</span></div>
+            <div>Core: <span class="text-cyan-400">AI_ML_v3.0</span></div>
+        </div>
+    </main>
+
+    <script>
+        // Three.js Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), antialias: true, alpha: true });
+        
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.setZ(30);
+
+        // Particle Geometry
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 2000;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i=0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 100;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        // Material
+        const material = new THREE.PointsMaterial({
+            size: 0.05,
+            color: '#0ea5e9',
+            transparent: true,
+            opacity: 0.8
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, material);
+        scene.add(particlesMesh);
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.y += 0.001;
+            particlesMesh.rotation.x += 0.0005;
+            renderer.render(scene, camera);
+        }
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
